@@ -1,0 +1,28 @@
+# Dify API keys (sensitive)
+config/dify_api_keys.json
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Environment
+.env
+.env.local
+
+# Dify (clone separately, see docs/LOCAL_ENV_SETUP.md)
+# Only root-level dify/, not exports/dify/
+/dify/
+
+# Docker volumes (runtime data)
+dify/docker/volumes/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

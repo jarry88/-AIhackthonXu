@@ -1,0 +1,121 @@
+inquiry_id,channel,student_type,language,message,category,urgency,complexity,escalation_probability,requires_human,expected_route,duplicate_group,missing_info,contains_sensitive,tags
+IQ0001,portal,undergraduate,en,How do I check my application status,Enrollment & Admission,low,low,0.05,false,admissions_queue,DG001,false,false,status
+IQ0002,email,undergraduate,en,When is the application deadline for fall intake,Enrollment & Admission,medium,low,0.08,false,admissions_queue,DG002,false,false,deadline
+IQ0003,portal,international,en,I uploaded documents but portal still says missing,Enrollment & Admission,medium,medium,0.22,false,admissions_queue,DG003,false,false,documents
+IQ0004,email,undergraduate,en,Can I update my major choice after submission,Enrollment & Admission,low,medium,0.18,false,admissions_queue,DG004,false,false,application_change
+IQ0005,portal,undergraduate,en,Where can I find admission requirements for transfer students,Enrollment & Admission,low,low,0.06,false,admissions_queue,DG005,false,false,requirements
+IQ0006,email,graduate,en,My recommendation letter upload failed please help,Enrollment & Admission,medium,medium,0.20,false,admissions_queue,DG006,false,false,upload_issue
+IQ0007,portal,undergraduate,en,Can I apply without final transcript yet,Enrollment & Admission,low,low,0.07,false,admissions_queue,DG007,false,false,transcript
+IQ0008,email,international,en,Do I need translated copies of my diploma,Enrollment & Admission,low,low,0.08,false,admissions_queue,DG008,false,false,translation
+IQ0009,portal,undergraduate,en,I paid the application fee twice and need a refund,Enrollment & Admission,high,high,0.86,true,finance_escalation,DG009,false,false,payment_dispute
+IQ0010,email,undergraduate,en,My offer letter has the wrong legal name,Enrollment & Admission,high,high,0.72,true,admissions_escalation,DG010,false,true,legal_name
+IQ0011,portal,undergraduate,en,Can deferred admission be moved to spring term,Enrollment & Admission,medium,medium,0.25,false,admissions_queue,DG011,false,false,defer
+IQ0012,email,undergraduate,en,I forgot to include my student ID in application update request,Enrollment & Admission,low,low,0.12,false,admissions_queue,DG012,true,false,missing_info
+IQ0013,portal,undergraduate,en,How long does offer processing usually take,Enrollment & Admission,low,low,0.05,false,admissions_queue,DG001,false,false,processing_time
+IQ0014,email,international,en,Can conditional offer be issued before language test result,Enrollment & Admission,medium,medium,0.21,false,admissions_queue,DG013,false,false,conditional_offer
+IQ0015,portal,undergraduate,en,Application portal is locked after three failed logins,Enrollment & Admission,medium,low,0.15,false,it_support_queue,DG014,false,false,account_lock
+IQ0016,email,undergraduate,en,Can I submit SAT scores after initial submission,Enrollment & Admission,low,low,0.08,false,admissions_queue,DG015,false,false,test_scores
+IQ0017,portal,graduate,en,My referee asks for new upload link,Enrollment & Admission,medium,low,0.10,false,admissions_queue,DG006,false,false,recommendation
+IQ0018,email,undergraduate,en,I need urgent admission confirmation for scholarship deadline,Enrollment & Admission,high,medium,0.39,false,admissions_priority_queue,DG016,false,false,urgent_confirmation
+IQ0019,portal,international,en,Can my guardian sign admission contract on my behalf,Enrollment & Admission,high,high,0.80,true,legal_escalation,DG017,false,true,contract_deviation
+IQ0020,email,undergraduate,en,Where do I upload vaccination documents for enrollment,Enrollment & Admission,medium,low,0.11,false,student_services_queue,DG018,false,true,health_doc
+IQ0021,portal,undergraduate,en,I submitted wrong passport number in application form,Enrollment & Admission,high,high,0.74,true,admissions_escalation,DG019,false,true,identity
+IQ0022,email,international,en,Can I switch campus location after acceptance,Enrollment & Admission,medium,medium,0.28,false,admissions_queue,DG020,false,false,campus_change
+IQ0023,portal,undergraduate,en,Where can I see orientation registration link,Enrollment & Admission,low,low,0.05,false,student_services_queue,DG021,false,false,orientation
+IQ0024,email,undergraduate,en,I need a letter confirming enrollment before visa appointment,Enrollment & Admission,high,medium,0.41,false,admissions_priority_queue,DG022,false,false,visa_letter
+IQ0025,portal,undergraduate,en,How can I download my tuition invoice,Payments & Finance,low,low,0.05,false,finance_queue,DG101,false,false,invoice
+IQ0026,email,undergraduate,en,When is tuition payment deadline for this semester,Payments & Finance,medium,low,0.07,false,finance_queue,DG102,false,false,payment_deadline
+IQ0027,portal,graduate,en,Can I split tuition into monthly installments,Payments & Finance,medium,medium,0.24,false,finance_queue,DG103,false,false,payment_plan
+IQ0028,email,undergraduate,en,My card was charged but portal shows unpaid,Payments & Finance,high,high,0.84,true,finance_escalation,DG104,false,false,payment_dispute
+IQ0029,portal,undergraduate,en,How do I apply for late fee waiver,Payments & Finance,medium,medium,0.31,false,finance_queue,DG105,false,false,late_fee
+IQ0030,email,international,en,I need bank transfer details for tuition payment,Payments & Finance,medium,low,0.12,false,finance_queue,DG106,false,false,bank_transfer
+IQ0031,portal,undergraduate,en,Can scholarship amount be applied automatically to invoice,Payments & Finance,medium,medium,0.20,false,finance_queue,DG107,false,false,scholarship
+IQ0032,email,undergraduate,en,I paid from wrong account and need correction letter,Payments & Finance,high,high,0.77,true,finance_escalation,DG108,false,true,account_correction
+IQ0033,portal,undergraduate,en,Where can I see my payment history,Payments & Finance,low,low,0.05,false,finance_queue,DG109,false,false,payment_history
+IQ0034,email,graduate,en,Can lab fees be waived for exchange students,Payments & Finance,medium,medium,0.30,false,finance_queue,DG110,false,false,fee_waiver
+IQ0035,portal,undergraduate,en,I need a receipt with my legal name for reimbursement,Payments & Finance,medium,medium,0.26,false,finance_queue,DG111,false,true,receipt
+IQ0036,email,undergraduate,en,I forgot to include student ID in my refund request,Payments & Finance,low,low,0.13,false,finance_queue,DG112,true,false,missing_info
+IQ0037,portal,undergraduate,en,My refund is delayed beyond promised date,Payments & Finance,high,high,0.79,true,finance_escalation,DG113,false,false,refund_delay
+IQ0038,email,undergraduate,en,Can I change invoice currency from local to USD,Payments & Finance,medium,medium,0.29,false,finance_queue,DG114,false,false,currency
+IQ0039,portal,international,en,Payment portal fails with error code F12,Payments & Finance,medium,low,0.17,false,it_support_queue,DG115,false,false,portal_error
+IQ0040,email,undergraduate,en,I was billed after withdrawing from one course,Payments & Finance,high,high,0.82,true,finance_escalation,DG116,false,false,billing_dispute
+IQ0041,portal,undergraduate,en,Can dorm fee be refunded after move out,Payments & Finance,medium,medium,0.33,false,finance_queue,DG117,false,false,housing_fee
+IQ0042,email,undergraduate,en,I need urgent payment confirmation for exam registration,Payments & Finance,high,medium,0.38,false,finance_priority_queue,DG118,false,false,urgent_confirmation
+IQ0043,portal,graduate,en,How do I submit sponsorship letter for third party payment,Payments & Finance,medium,medium,0.21,false,finance_queue,DG119,false,false,sponsorship
+IQ0044,email,undergraduate,en,A staff member asked me to pay outside official channel is this valid,Payments & Finance,high,high,0.91,true,compliance_escalation,DG120,false,true,fraud_risk
+IQ0045,portal,undergraduate,en,Can I get installment extension due to medical leave,Payments & Finance,high,high,0.73,true,finance_escalation,DG121,false,true,medical_sensitive
+IQ0046,email,undergraduate,en,Where do I upload proof of payment screenshot,Payments & Finance,low,low,0.09,false,finance_queue,DG122,false,false,proof_upload
+IQ0047,portal,undergraduate,en,I accidentally paid application fee again and need support,Payments & Finance,high,high,0.83,true,finance_escalation,DG104,false,false,duplicate_charge
+IQ0048,email,international,en,Can penalty be removed because transfer arrived late,Payments & Finance,medium,medium,0.34,false,finance_queue,DG123,false,false,penalty
+IQ0049,portal,undergraduate,en,How do I request an enrollment certificate,Academic Administration,low,low,0.05,false,academic_admin_queue,DG201,false,false,certificate
+IQ0050,email,undergraduate,en,Where can I update my home address in records,Academic Administration,low,low,0.06,false,academic_admin_queue,DG202,false,false,profile_update
+IQ0051,portal,graduate,en,I need to add a course after deadline,Academic Administration,high,medium,0.42,false,academic_admin_priority_queue,DG203,false,false,add_drop
+IQ0052,email,undergraduate,en,Can I withdraw from a class without grade penalty,Academic Administration,medium,medium,0.28,false,academic_admin_queue,DG204,false,false,withdrawal
+IQ0053,portal,undergraduate,en,How many credits do I need for graduation,Academic Administration,low,low,0.08,false,academic_admin_queue,DG205,false,false,graduation
+IQ0054,email,undergraduate,en,My transcript has a wrong course code,Academic Administration,high,high,0.71,true,academic_admin_escalation,DG206,false,true,record_error
+IQ0055,portal,international,en,Can I request leave of absence for one semester,Academic Administration,medium,medium,0.26,false,academic_admin_queue,DG207,false,false,leave
+IQ0056,email,undergraduate,en,How to change major from economics to data science,Academic Administration,medium,medium,0.23,false,academic_admin_queue,DG208,false,false,major_change
+IQ0057,portal,undergraduate,en,I need class timetable conflict approval form,Academic Administration,medium,low,0.14,false,academic_admin_queue,DG209,false,false,timetable
+IQ0058,email,undergraduate,en,Can advisor approve overload credits this term,Academic Administration,medium,medium,0.32,false,academic_admin_queue,DG210,false,false,overload
+IQ0059,portal,graduate,en,I cannot access degree audit page,Academic Administration,medium,low,0.16,false,it_support_queue,DG211,false,false,system_access
+IQ0060,email,undergraduate,en,I forgot to provide my student ID for program change request,Academic Administration,low,low,0.12,false,academic_admin_queue,DG212,true,false,missing_info
+IQ0061,portal,undergraduate,en,Can I backdate my withdrawal due to documented emergency,Academic Administration,high,high,0.78,true,academic_admin_escalation,DG213,false,true,exception_request
+IQ0062,email,undergraduate,en,I need proof of expected graduation date,Academic Administration,medium,low,0.10,false,academic_admin_queue,DG214,false,false,letter
+IQ0063,portal,international,en,My legal name changed and transcript must match passport,Academic Administration,high,high,0.76,true,academic_admin_escalation,DG215,false,true,legal_update
+IQ0064,email,undergraduate,en,Where do I request duplicate student ID card,Academic Administration,low,low,0.09,false,student_services_queue,DG216,false,false,id_card
+IQ0065,portal,undergraduate,en,Can I transfer credits from previous institution,Academic Administration,medium,medium,0.27,false,academic_admin_queue,DG217,false,false,credit_transfer
+IQ0066,email,graduate,en,Department denied my course substitution and I want appeal,Academic Administration,high,high,0.81,true,academic_admin_escalation,DG218,false,false,appeal
+IQ0067,portal,undergraduate,en,Need urgent enrollment letter for scholarship renewal,Academic Administration,high,medium,0.40,false,academic_admin_priority_queue,DG219,false,false,urgent_letter
+IQ0068,email,undergraduate,en,Can I update preferred name on class list,Academic Administration,medium,low,0.18,false,academic_admin_queue,DG220,false,true,preferred_name
+IQ0069,portal,undergraduate,en,My advisor comments are missing from portal,Academic Administration,medium,low,0.15,false,it_support_queue,DG221,false,false,portal_issue
+IQ0070,email,undergraduate,en,I submitted wrong date of birth in record update request,Academic Administration,high,high,0.74,true,academic_admin_escalation,DG222,false,true,identity
+IQ0071,portal,undergraduate,en,What is the exam timetable release date,Exams & Certification,low,low,0.05,false,exam_queue,DG301,false,false,timetable
+IQ0072,email,undergraduate,en,How do I register for make up exam,Exams & Certification,medium,low,0.09,false,exam_queue,DG302,false,false,makeup_exam
+IQ0073,portal,graduate,en,Where can I download completion certificate,Exams & Certification,low,low,0.06,false,exam_queue,DG303,false,false,certificate
+IQ0074,email,undergraduate,en,My exam seat assignment is missing in portal,Exams & Certification,medium,low,0.16,false,exam_queue,DG304,false,false,seat_assignment
+IQ0075,portal,undergraduate,en,Can I get extra time accommodation for exam,Exams & Certification,high,high,0.83,true,disability_escalation,DG305,false,true,accommodation
+IQ0076,email,undergraduate,en,I was absent due to hospital visit how to request deferment,Exams & Certification,high,high,0.79,true,exam_escalation,DG306,false,true,medical_sensitive
+IQ0077,portal,undergraduate,en,How long does transcript certification take,Exams & Certification,medium,low,0.11,false,exam_queue,DG307,false,false,certification
+IQ0078,email,international,en,Can exam results be sent directly to embassy,Exams & Certification,medium,medium,0.28,false,exam_queue,DG308,false,true,official_dispatch
+IQ0079,portal,undergraduate,en,I think my final grade was miscalculated,Exams & Certification,high,high,0.80,true,exam_escalation,DG309,false,false,grade_dispute
+IQ0080,email,undergraduate,en,How do I request regrade within policy window,Exams & Certification,medium,medium,0.33,false,exam_queue,DG310,false,false,regrade
+IQ0081,portal,undergraduate,en,Need urgent provisional certificate for job offer,Exams & Certification,high,medium,0.41,false,exam_priority_queue,DG311,false,false,urgent_certificate
+IQ0082,email,undergraduate,en,I forgot to include exam course code in my request,Exams & Certification,low,low,0.12,false,exam_queue,DG312,true,false,missing_info
+IQ0083,portal,graduate,en,Can online exam be rescheduled due to timezone conflict,Exams & Certification,medium,medium,0.30,false,exam_queue,DG313,false,false,reschedule
+IQ0084,email,undergraduate,en,I cannot open proctoring software for remote exam,Exams & Certification,high,medium,0.35,false,it_support_queue,DG314,false,false,proctoring
+IQ0085,portal,undergraduate,en,Can I receive diploma copy in another language,Exams & Certification,medium,low,0.13,false,exam_queue,DG315,false,false,translation
+IQ0086,email,undergraduate,en,Invigilator behavior during exam felt discriminatory,Exams & Certification,high,high,0.92,true,compliance_escalation,DG316,false,true,sensitive_complaint
+IQ0087,portal,international,en,I need notarized transcript for visa extension,Exams & Certification,high,medium,0.38,false,exam_priority_queue,DG317,false,false,notarization
+IQ0088,email,undergraduate,en,Can failed elective be excluded from GPA calculation,Exams & Certification,medium,medium,0.27,false,exam_queue,DG318,false,false,gpa_policy
+IQ0089,portal,undergraduate,en,My test center location changed without notice,Exams & Certification,high,high,0.75,true,exam_escalation,DG319,false,false,incident
+IQ0090,email,undergraduate,en,Where can I track status of certificate shipment,Exams & Certification,low,low,0.07,false,exam_queue,DG320,false,false,shipment
+IQ0091,portal,undergraduate,en,Can I appeal academic misconduct decision from exam board,Exams & Certification,high,high,0.94,true,legal_escalation,DG321,false,true,legal_exception
+IQ0092,email,undergraduate,en,I entered wrong postal address for diploma delivery,Exams & Certification,medium,low,0.14,false,exam_queue,DG322,false,false,address_update
+IQ0093,portal,undergraduate,en,I need replacement certificate because original was damaged,Exams & Certification,medium,medium,0.24,false,exam_queue,DG323,false,false,replacement
+IQ0094,email,undergraduate,en,How do I book graduation ceremony tickets,Exams & Certification,low,low,0.06,false,student_services_queue,DG324,false,false,ceremony
+IQ0095,portal,undergraduate,en,How do I reset my student portal password,General Support,medium,low,0.10,false,it_support_queue,DG401,false,false,password_reset
+IQ0096,email,undergraduate,en,Campus WiFi keeps disconnecting in library,General Support,medium,low,0.14,false,it_support_queue,DG402,false,false,wifi
+IQ0097,portal,undergraduate,en,Where can I find mental health support contacts,General Support,high,high,0.88,true,wellbeing_escalation,DG403,false,true,sensitive_personal
+IQ0098,email,undergraduate,en,How do I get access to student email account,General Support,medium,low,0.11,false,it_support_queue,DG404,false,false,email_access
+IQ0099,portal,international,en,Need housing office contact for urgent maintenance,General Support,high,medium,0.36,false,housing_priority_queue,DG405,false,false,housing
+IQ0100,email,undergraduate,en,Can I borrow a laptop for one week,General Support,low,low,0.08,false,it_support_queue,DG406,false,false,laptop_loan
+IQ0101,portal,undergraduate,en,My campus card stopped working at dorm entrance,General Support,high,medium,0.34,false,housing_priority_queue,DG407,false,false,access_card
+IQ0102,email,graduate,en,Where can I get career counseling appointment link,General Support,low,low,0.05,false,career_services_queue,DG408,false,false,career
+IQ0103,portal,undergraduate,en,I reported harassment in class and need confidential support,General Support,high,high,0.97,true,safeguarding_escalation,DG409,false,true,safeguarding
+IQ0104,email,undergraduate,en,How to request official stamp on student status letter,General Support,medium,low,0.12,false,student_services_queue,DG410,false,false,official_stamp
+IQ0105,portal,undergraduate,en,I forgot my student ID and cannot access portal features,General Support,medium,low,0.16,false,it_support_queue,DG411,true,false,missing_info
+IQ0106,email,undergraduate,en,Can alumni still access library digital resources,General Support,low,low,0.07,false,library_queue,DG412,false,false,alumni
+IQ0107,portal,undergraduate,en,I need transportation subsidy form for disability support,General Support,high,high,0.82,true,disability_escalation,DG413,false,true,accommodation
+IQ0108,email,international,en,How do I obtain a no dues certificate before graduation,General Support,medium,medium,0.22,false,student_services_queue,DG414,false,false,no_dues
+IQ0109,portal,undergraduate,en,My account was locked after suspicious login warning,General Support,high,medium,0.37,false,it_priority_queue,DG415,false,true,security
+IQ0110,email,undergraduate,en,Need confirmation letter for public transport student discount,General Support,medium,low,0.10,false,student_services_queue,DG416,false,false,discount_letter
+IQ0111,portal,undergraduate,en,I cannot upload attachment in help portal,General Support,medium,low,0.15,false,it_support_queue,DG417,false,false,portal_issue
+IQ0112,email,undergraduate,en,Can someone call me instead of email due to accessibility needs,General Support,high,high,0.76,true,student_services_escalation,DG418,false,true,accessibility
+IQ0113,portal,graduate,en,Where to report bug in course registration interface,General Support,medium,low,0.13,false,it_support_queue,DG419,false,false,bug_report
+IQ0114,email,undergraduate,en,I want to complain about repeated rude responses from support desk,General Support,high,high,0.85,true,compliance_escalation,DG420,false,true,complaint
+IQ0115,portal,undergraduate,en,How to subscribe to campus emergency alerts,General Support,low,low,0.06,false,student_services_queue,DG421,false,false,alerts
+IQ0116,email,undergraduate,en,Need urgent verification for internship onboarding today,General Support,high,medium,0.43,false,student_services_priority_queue,DG422,false,false,urgent_verification
+IQ0117,portal,undergraduate,en,Someone asked me to share password for account fix is this official,General Support,high,high,0.93,true,security_escalation,DG423,false,true,security_risk
+IQ0118,email,undergraduate,en,I need to update emergency contact but form is unavailable,General Support,high,medium,0.35,false,student_services_priority_queue,DG424,false,true,emergency_contact
+IQ0119,portal,undergraduate,en,Can I change communication language preference to Chinese,General Support,low,low,0.09,false,student_services_queue,DG425,false,false,language
+IQ0120,email,undergraduate,en,How to access support service during semester break,General Support,medium,low,0.10,false,student_services_queue,DG426,false,false,service_hours

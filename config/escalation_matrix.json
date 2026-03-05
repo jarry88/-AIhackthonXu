@@ -1,0 +1,38 @@
+{
+  "thresholds": {
+    "confidence_min": 0.7,
+    "confidence_max": 1.0
+  },
+  "escalation_keywords_en": [
+    "dispute", "disputed", "charged twice", "refund", "wrong charge",
+    "contract", "legal", "privacy", "sensitive", "complaint",
+    "appeal", "appealing", "escalate", "escalated", "immediately"
+  ],
+  "escalation_keywords_zh": ["争议", "纠纷", "申诉", "投诉", "合同", "法律", "退款", "隐私"],
+  "rules": [
+    {
+      "id": "E01",
+      "condition": "need_escalation_from_llm",
+      "action": "escalate_human",
+      "reason": "LLM detected sensitive/dispute content"
+    },
+    {
+      "id": "E02",
+      "condition": "confidence < 0.7",
+      "action": "create_ticket_or_review",
+      "reason": "Low confidence, human review needed"
+    },
+    {
+      "id": "E03",
+      "condition": "keyword_match_escalation",
+      "action": "escalate_human",
+      "reason": "Escalation keyword detected"
+    },
+    {
+      "id": "E04",
+      "condition": "confidence >= 0.7 and not need_escalation",
+      "action": "auto_resolve",
+      "reason": "High confidence, safe to auto-reply"
+    }
+  ]
+}

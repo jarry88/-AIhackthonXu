@@ -1,0 +1,42 @@
+{
+  "taxonomy": [
+    "Enrollment & Admission",
+    "Payments & Finance",
+    "Academic Administration",
+    "Exams & Certification",
+    "General Support"
+  ],
+  "routing": {
+    "Enrollment & Admission": {
+      "department": "Admissions",
+      "queue": "admissions_queue",
+      "default_priority": "P2"
+    },
+    "Payments & Finance": {
+      "department": "Finance",
+      "queue": "finance_queue",
+      "escalation_queue": "finance_escalation",
+      "default_priority": "P2"
+    },
+    "Academic Administration": {
+      "department": "Academic Affairs",
+      "queue": "academic_admin_priority_queue",
+      "default_priority": "P2"
+    },
+    "Exams & Certification": {
+      "department": "Examinations Office",
+      "queue": "exams_queue",
+      "default_priority": "P2"
+    },
+    "General Support": {
+      "department": "Welcome Center",
+      "queue": "general_inquiries",
+      "default_priority": "P2"
+    }
+  },
+  "priority_map": {
+    "low": "P2",
+    "medium": "P2",
+    "high": "P1"
+  }
+}

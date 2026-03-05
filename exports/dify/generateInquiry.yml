@@ -1,0 +1,134 @@
+app:
+  description: '基于以下知识库条目，为每条生成 3–5 个不同问法（口语化、带轻微上下文变化）。
+
+    同时输出：category、urgency（low/medium/high）、complexity、escalation_probability（0–1）、requires_human（true/false）。
+
+    知识库：{kb_articles}
+
+    输出格式：CSV，字段 inquiry_id, message, category, urgency, complexity, escalation_probability,
+    requires_human, expected_route'
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: completion
+  name: generateInquiry
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/groq:0.0.12@38f75b2f4a3687af7b0947693c7903f5c7d8756f217ea492b8b81de6f16601f6
+    version: null
+kind: app
+model_config:
+  agent_mode:
+    enabled: false
+    max_iteration: 10
+    strategy: function_call
+    tools: []
+  annotation_reply:
+    enabled: false
+  chat_prompt_config:
+    prompt:
+    - role: system
+      text: ''
+  completion_prompt_config:
+    conversation_histories_role:
+      assistant_prefix: ''
+      user_prefix: ''
+    prompt:
+      text: ''
+  dataset_configs:
+    datasets:
+      datasets:
+      - dataset:
+          enabled: true
+          id: 03ad6c0c-5e8a-4bc9-b3c3-0a84c28db617
+    reranking_mode: reranking_model
+    reranking_model:
+      reranking_model_name: ''
+      reranking_provider_name: ''
+    retrieval_model: multiple
+    top_k: 4
+  dataset_query_variable: query
+  external_data_tools: []
+  file_upload:
+    allowed_file_extensions:
+    - .JPG
+    - .JPEG
+    - .PNG
+    - .GIF
+    - .WEBP
+    - .SVG
+    - .MP4
+    - .MOV
+    - .MPEG
+    - .WEBM
+    allowed_file_types: []
+    allowed_file_upload_methods:
+    - remote_url
+    - local_file
+    enabled: false
+    image:
+      detail: high
+      enabled: false
+      number_limits: 3
+      transfer_methods:
+      - remote_url
+      - local_file
+    number_limits: 3
+  model:
+    completion_params:
+      stop: []
+    mode: chat
+    name: qwen/qwen3-32b
+    provider: langgenius/groq/groq
+  more_like_this:
+    enabled: false
+  opening_statement: null
+  pre_prompt: 'Based on the following knowledge base content, generate 3–5 different
+    phrasing variations for each FAQ/topic. Each variation should be a natural student
+    inquiry (colloquial, with slight context changes).
+
+
+    User topic or constraint (optional): {{{query}}}}
+
+
+    Knowledge base content:
+
+    {{#context#}}
+
+
+    For each generated inquiry, output: category, urgency (low/medium/high), complexity,
+    escalation_probability (0–1), requires_human (true/false), expected_route.
+
+
+    Output format: CSV with columns:
+
+    inquiry_id, message, category, urgency, complexity, escalation_probability, requires_human,
+    expected_route
+
+
+    Generate one row per inquiry. Use sequential IDs (IQ0001, IQ0002, ...).'
+  prompt_type: simple
+  retriever_resource:
+    enabled: true
+  sensitive_word_avoidance:
+    configs: []
+    enabled: false
+    type: ''
+  speech_to_text:
+    enabled: false
+  suggested_questions: []
+  suggested_questions_after_answer:
+    enabled: false
+  text_to_speech:
+    enabled: false
+    language: ''
+    voice: ''
+  user_input_form:
+  - paragraph:
+      default: ''
+      label: Query
+      required: true
+      variable: query
+version: 0.6.0

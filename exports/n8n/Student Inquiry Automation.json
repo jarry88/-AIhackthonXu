@@ -1,0 +1,349 @@
+{
+  "name": "Student Inquiry Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal/v1/workflows/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputs\": {\n    \"query\": \"={{ $json.body?.query ?? $json.query ?? 'How do I download my tuition invoice?' }}\"\n  },\n  \"response_mode\": \"blocking\",\n  \"user\": \"={{ $json.body?.user ?? $json.user ?? 'n8n-demo' }}\"\n}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "13d313f3-aed0-4cce-b9fa-dddded507f9c",
+      "name": "HTTP Request - Dify Chat",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "Uk4VtL88zn6ReNZX",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst json = item.json;\n\n// 尝试多种可能的路径（适配 n8n 不同版本）\nconst data = json.data ?? json;\nconst outputs = data.outputs ?? data;\nconst out = outputs.structured_output ?? outputs ?? {};\n\n// 调试：如需排查，可临时取消下一行注释，查看实际结构\n// return [{ json: { _debug: Object.keys(json), _dataKeys: data ? Object.keys(data) : [] } }];\n\nconst needEscalation = out.need_escalation === true || out.need_escalation === 'true';\nconst confidence = Number(out.confidence);\nconst validConfidence = !isNaN(confidence) ? confidence : 0.5;\n\nreturn [{\n  json: {\n    ...json,\n    answer: out.answer ?? '',\n    category: out.category ?? 'General Support',\n    confidence: validConfidence,\n    need_escalation: needEscalation,\n    reason: out.reason ?? '',\n    query: json.body?.query ?? json.query,\n    decision: needEscalation ? 'escalate' : (validConfidence < 0.7 ? 'create_ticket' : 'auto_resolve')\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "32efe8c7-4cd0-4372-9e9e-241483221873",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "student-inquiry",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1546b024-2017-4308-8b83-481b0a3c964e",
+      "name": "Webhook - student-inquiry",
+      "webhookId": "d795ed6f-498f-484d-baca-364103e08c1c"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "e09d6e45-78dd-46a8-b710-583bb0c6d94c",
+              "leftValue": "need_escalation",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "69771cf3-49d9-4ea9-acf4-d7276b1bcabc",
+              "leftValue": "need_escalation",
+              "rightValue": "\"true\"",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        0
+      ],
+      "id": "c873e3a4-9dc1-4e96-88f8-a01836abab10",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4984d057-3287-4079-8c6b-9b86b02598b3",
+              "leftValue": "={{ $json.confidence }}",
+              "rightValue": 0.7,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        832,
+        96
+      ],
+      "id": "42bbd5b5-78d8-45ee-91ff-18048ca1dd99",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0f9e47af-a524-4f7d-8f2b-fb0289297dda",
+              "name": "decision",
+              "value": "escalate",
+              "type": "string"
+            },
+            {
+              "id": "6f5238a9-9cfa-4471-9d61-5fc0273356f0",
+              "name": "route",
+              "value": "finance_escalation",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        832,
+        -96
+      ],
+      "id": "d3ea2fc3-ae55-4765-8458-be50a0688b3f",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c5b23fb8-0e90-4103-8e75-77fc5504ed4b",
+              "name": "decision",
+              "value": "create_ticket",
+              "type": "string"
+            },
+            {
+              "id": "b916091f-85f4-4719-8e3b-d48a9f8d2f61",
+              "name": "ticket_created",
+              "value": "true",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        960,
+        -16
+      ],
+      "id": "32a2b5e5-15b1-4623-b0e6-fab66d04fb2b",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first();\nconst decision = item.json.decision ?? 'auto_resolve';\nconst answer = item.json.answer ?? '';\nconst category = item.json.category ?? 'General Support';\nconst ticketCreated = decision === 'create_ticket';\n\nlet message = answer;\nif (decision === 'escalate') {\n  message = 'Request escalated. Please wait for human support.';\n} else if (decision === 'create_ticket') {\n  message = 'Ticket created. Our team will respond within 1 business day.';\n}\n\nreturn [{\n  json: {\n    decision,\n    answer,\n    category,\n    ticket_created: ticketCreated,\n    message\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1216,
+        -64
+      ],
+      "id": "6fc64d9f-c0e9-472d-ac16-bbfa8d3e47fd",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1392,
+        -80
+      ],
+      "id": "7f492d9e-2da0-4992-a59d-dacc5cb5eaae",
+      "name": "Respond to Webhook2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request - Dify Chat": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook - student-inquiry": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - Dify Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook2": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "091460c0-9c6a-4f7f-9496-f60aaf36c49a",
+  "meta": {
+    "instanceId": "e26fd6b3d9bfe138030d3317a593193f77172d0b0c871494cc6ff433d88f0773"
+  },
+  "id": "VRK1SLZbJ0yzYOGV",
+  "tags": []
+}

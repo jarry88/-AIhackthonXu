@@ -1,0 +1,13 @@
+{
+  "base_url": "http://localhost/v1",
+  "workflow": {
+    "app_name": "Student Inquiry Pre-Resolution Workflow",
+    "api_key": "app-xxxxxxxxxxxx",
+    "endpoint": "/workflows/run"
+  },
+  "chatflow": {
+    "app_name": "Student Service Chat",
+    "api_key": "app-xxxxxxxxxxxx",
+    "endpoint": "/chat-messages"
+  }
+}

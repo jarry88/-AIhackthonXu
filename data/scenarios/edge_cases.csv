@@ -1,0 +1,16 @@
+case_id,inquiry_id,edge_type,message_summary,expected_category,expected_decision,expected_route,priority,required_human,reason
+EC001,IQ0009,payment_dispute,Double charge on application fee needs refund investigation,Enrollment & Admission,escalate,finance_escalation,P1,true,Payment dispute requires manual verification
+EC002,IQ0019,contract_deviation,Guardian wants to sign admission contract on behalf of student,Enrollment & Admission,escalate,legal_escalation,P1,true,Contract/legal deviation requires manual approval
+EC003,IQ0021,identity_sensitive,Passport number correction in submitted records,Enrollment & Admission,escalate,admissions_escalation,P1,true,Identity-sensitive update requires human review
+EC004,IQ0028,payment_dispute,Card charged but invoice still marked unpaid,Payments & Finance,escalate,finance_escalation,P1,true,Potential transaction mismatch/dispute
+EC005,IQ0044,compliance_fraud,Suspicious off-channel payment request from unknown staff,Payments & Finance,escalate,compliance_escalation,P1,true,Fraud and compliance risk
+EC006,IQ0045,sensitive_medical,Installment extension requested due to medical leave,Payments & Finance,escalate,finance_escalation,P1,true,Sensitive personal data + exception handling
+EC007,IQ0054,academic_record_error,Transcript has incorrect course code,Academic Administration,ticket,academic_admin_escalation,P2,true,Official record correction needs staff validation
+EC008,IQ0061,exception_request,Backdated withdrawal requested due to emergency,Academic Administration,escalate,academic_admin_escalation,P1,true,Policy exception and evidence review needed
+EC009,IQ0066,appeal_cross_dept,Course substitution denied and student appeals decision,Academic Administration,ticket,academic_admin_escalation,P2,true,Appeal workflow requires manual judgment
+EC010,IQ0075,disability_sensitive,Extra exam time accommodation request,Exams & Certification,escalate,disability_escalation,P1,true,Sensitive accommodation process
+EC011,IQ0079,grade_dispute,Student disputes final grade calculation,Exams & Certification,ticket,exam_escalation,P2,true,Formal grade review process required
+EC012,IQ0086,sensitive_complaint,Discriminatory behavior complaint during exam,Exams & Certification,escalate,compliance_escalation,P1,true,Sensitive complaint and compliance handling
+EC013,IQ0091,legal_exception,Appeal of exam misconduct decision,Exams & Certification,escalate,legal_escalation,P1,true,Legal/regulatory exception path
+EC014,IQ0103,safeguarding,Harassment report with confidentiality requirement,General Support,escalate,safeguarding_escalation,P1,true,Safeguarding must be human-led
+EC015,IQ0117,security_risk,Possible phishing attempt asking for password sharing,General Support,escalate,security_escalation,P1,true,Active security threat requires immediate escalation

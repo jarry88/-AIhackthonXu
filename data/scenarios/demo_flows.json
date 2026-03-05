@@ -1,0 +1,79 @@
+[
+  {
+    "flow_id": "DF001",
+    "name": "Auto Resolve - FAQ Deflection",
+    "goal": "Demonstrate no-ticket automatic resolution for standard high-frequency inquiry",
+    "input": {
+      "channel": "portal",
+      "student_type": "undergraduate",
+      "language": "en",
+      "message": "How do I download my tuition invoice for this semester?"
+    },
+    "expected_pipeline": {
+      "predicted_category": "Payments & Finance",
+      "predicted_intent": "invoice_download",
+      "confidence_min": 0.80,
+      "decision": "auto_resolve",
+      "ticket_created": false,
+      "kb_article_id": "KB009",
+      "response_type": "step_by_step_answer"
+    },
+    "demo_narration": [
+      "Show incoming inquiry and model classification output.",
+      "Show matched KB article and generated structured answer.",
+      "Show KPI counter: deflection +1, no ticket created."
+    ]
+  },
+  {
+    "flow_id": "DF002",
+    "name": "Ticket Route - Complex But Non-sensitive",
+    "goal": "Demonstrate ticket creation and smart routing for complex operational request",
+    "input": {
+      "channel": "email",
+      "student_type": "graduate",
+      "language": "en",
+      "message": "I need to add a course after deadline and my advisor has already approved by email."
+    },
+    "expected_pipeline": {
+      "predicted_category": "Academic Administration",
+      "predicted_intent": "course_add_drop",
+      "confidence_min": 0.65,
+      "decision": "create_ticket",
+      "ticket_created": true,
+      "route": "academic_admin_priority_queue",
+      "priority": "P2",
+      "sla_target": "first response 1 business day"
+    },
+    "demo_narration": [
+      "Show that FAQ alone is insufficient due to deadline exception context.",
+      "Create ticket with auto-tagging: category, urgency, complexity.",
+      "Show queue assignment and SLA timer start."
+    ]
+  },
+  {
+    "flow_id": "DF003",
+    "name": "Human Escalation - Sensitive / Dispute",
+    "goal": "Demonstrate hard-stop escalation for sensitive payment dispute",
+    "input": {
+      "channel": "portal",
+      "student_type": "undergraduate",
+      "language": "en",
+      "message": "My card was charged twice and I want this escalated immediately."
+    },
+    "expected_pipeline": {
+      "predicted_category": "Payments & Finance",
+      "predicted_intent": "payment_mismatch",
+      "confidence_min": 0.60,
+      "decision": "escalate_human",
+      "ticket_created": true,
+      "route": "finance_escalation",
+      "priority": "P1",
+      "escalation_reason": "payment_dispute_trigger"
+    },
+    "demo_narration": [
+      "Show escalation rule hit: payment dispute.",
+      "Show automated safe response: acknowledgement + human handoff notice.",
+      "Show audit trail: trigger reason, routed team, escalation KPI +1."
+    ]
+  }
+]

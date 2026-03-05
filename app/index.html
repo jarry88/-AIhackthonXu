@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XU Student Services — Welcome Center</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      background: #f8fafc;
+    }
+    h1 { font-size: 1.5rem; color: #0f172a; margin-bottom: 0.25rem; }
+    .subtitle { color: #64748b; font-size: 0.875rem; margin-bottom: 1.5rem; }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    label { display: block; font-weight: 500; margin-bottom: 0.5rem; color: #334155; }
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 0.9375rem;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .demo-btns { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .demo-btn {
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.8125rem;
+    }
+    .demo-btn:hover { background: #cbd5e1; color: #1e293b; }
+    .result { margin-top: 1rem; }
+    .decision-auto { background: #dcfce7; border-left: 4px solid #22c55e; }
+    .decision-ticket { background: #fef3c7; border-left: 4px solid #f59e0b; }
+    .decision-escalate { background: #fee2e2; border-left: 4px solid #ef4444; }
+    .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .kpi-item { text-align: center; padding: 0.75rem; background: #f1f5f9; border-radius: 6px; }
+    .kpi-value { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+    .kpi-label { font-size: 0.75rem; color: #64748b; }
+    .error { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>🎓 XU Student Services — Welcome Center</h1>
+  <p class="subtitle">AI-powered inquiry handling • Sandbox Demo</p>
+
+  <div class="card">
+    <h3>Example inquiries (click to fill)</h3>
+    <div class="demo-btns">
+      <button class="demo-btn" data-msg="How do I download my tuition invoice for this semester?">DF001: Invoice</button>
+      <button class="demo-btn" data-msg="I need to add a course after deadline and my advisor has already approved by email.">DF002: Add course</button>
+      <button class="demo-btn" data-msg="My card was charged twice and I want this escalated immediately.">DF003: Payment dispute</button>
+      <button class="demo-btn" data-msg="When can I pick up my certificate?">Certificate pickup</button>
+    </div>
+    <label for="query">Enter your question</label>
+    <textarea id="query" placeholder="e.g. How do I download my tuition invoice?"></textarea>
+    <button id="submit" style="margin-top: 0.75rem;">Submit</button>
+  </div>
+
+  <div id="result" class="card result" style="display: none;"></div>
+
+  <div class="card">
+    <h3>📊 KPI Overview</h3>
+    <div class="kpi">
+      <div class="kpi-item">
+        <div class="kpi-value" id="kpi-auto">0</div>
+        <div class="kpi-label">Auto-resolved</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value" id="kpi-ticket">0</div>
+        <div class="kpi-label">Tickets created</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value" id="kpi-escalate">0</div>
+        <div class="kpi-label">Escalated</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = '/api/inquiry';
+    const kpi = { auto: 0, ticket: 0, escalate: 0 };
+
+    document.querySelectorAll('.demo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('query').value = btn.dataset.msg;
+      });
+    });
+
+    document.getElementById('submit').addEventListener('click', async () => {
+      const query = document.getElementById('query').value.trim();
+      if (!query) return;
+
+      const btn = document.getElementById('submit');
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+      document.getElementById('result').style.display = 'none';
+
+      try {
+        const r = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, user: 'portal-user' }),
+        });
+        let data;
+        try { data = await r.json(); } catch (_) { data = {}; }
+        if (!r.ok) throw new Error(data.detail || data.message || 'Request failed');
+
+        // Update KPI
+        const d = (data.decision || '').toLowerCase();
+        if (d.includes('auto') || d === 'auto_resolve') { kpi.auto++; }
+        else if (d.includes('ticket') || d.includes('create')) { kpi.ticket++; }
+        else if (d.includes('escalat')) { kpi.escalate++; }
+
+        document.getElementById('kpi-auto').textContent = kpi.auto;
+        document.getElementById('kpi-ticket').textContent = kpi.ticket;
+        document.getElementById('kpi-escalate').textContent = kpi.escalate;
+
+        // Render result
+        const resultEl = document.getElementById('result');
+        resultEl.style.display = 'block';
+        let cls = '';
+        if (d.includes('auto') || d === 'auto_resolve') cls = 'decision-auto';
+        else if (d.includes('ticket') || d.includes('create')) cls = 'decision-ticket';
+        else cls = 'decision-escalate';
+
+        resultEl.className = 'card result ' + cls;
+        const answer = data.answer || data.message || '—';
+        resultEl.innerHTML = `
+          <h4>📋 Processing Result</h4>
+          <p><strong>Decision:</strong> ${data.decision || '—'}</p>
+          <p><strong>Category:</strong> ${data.category || '—'}</p>
+          ${data.route ? `<p><strong>Route:</strong> ${data.route}</p>` : ''}
+          <p><strong>Response:</strong><br>${String(answer).replace(/\n/g, '<br>')}</p>
+        `;
+      } catch (e) {
+        document.getElementById('result').style.display = 'block';
+        document.getElementById('result').className = 'card result';
+        document.getElementById('result').innerHTML = `<p class="error">Error: ${e.message}</p>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit';
+      }
+    });
+  </script>
+</body>
+</html>
